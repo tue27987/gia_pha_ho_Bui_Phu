@@ -1,5 +1,6 @@
 # Mỗi đêm 2 giờ sáng (giờ Việt Nam): kéo Sổ gốc từ Google Sheet -> kiểm tra -> dựng trang -> đăng lên GitHub Pages.
 # Nếu kiểm tra có lỗi: KHÔNG đăng, trang cũ giữ nguyên, GitHub gửi email báo lỗi cho chủ repo.
+# Sinh kèm: lich-gio.ics (lịch giỗ âm->dương 5 năm) và phieu/ (phiếu rà soát in theo chi).
 # Muốn cập nhật ngay: tab Actions -> "Dựng trang gia phả" -> Run workflow.
 # Tác giả: tuebc
 name: Dựng trang gia phả
@@ -34,6 +35,7 @@ jobs:
           FORM_URL: ${{ vars.FORM_URL }}
           FORM_ENTRY: ${{ vars.FORM_ENTRY }}
           ZALO: ${{ vars.ZALO }}
+          PAGE_URL: https://tue27987.github.io/gia_pha_ho_Bui_Phu/
         run: |
           python scripts/build_page.py data.json site/page_template.html out/index.html
           printf 'User-agent: *\nDisallow: /\n' > out/robots.txt

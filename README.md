@@ -9,6 +9,10 @@ Tác giả: tuebc
    - Có lỗi (trùng mã, cha/mẹ không tồn tại, vòng lặp, lộ số điện thoại…): **không đăng**, trang cũ giữ nguyên, GitHub gửi email báo lỗi.
 3. Muốn cập nhật ngay: vào tab **Actions → Dựng trang gia phả → Run workflow**.
 
+## Trang sinh kèm
+- `lich-gio.ics`: lịch giỗ đổi âm → dương cho 5 năm tới (thuật toán Hồ Ngọc Đức, múi giờ +7, đúng lịch Việt — ví dụ Tết 1985 là 21/01/1985, khác lịch Trung Quốc). Giỗ ngày 30 mà tháng thiếu thì làm ngày 29. Người thân đăng ký link này một lần, lịch tự cập nhật.
+- `phieu/`: phiếu rà soát in giấy theo từng chi (và phần các đời tổ), có ô "Đúng" và dòng trống để sửa bằng bút.
+
 ## Người giữ sổ cần nhớ
 - Mỗi người một dòng ở trang `ThanhVien`. Mã `BP-0001…` **không bao giờ đổi, không dùng lại**. Người mới lấy số tiếp theo.
 - Quan hệ cha–con chỉ ghi qua cột `ChaID` / `MeID`. Vợ chồng ghi ở trang `HonNhan`.
