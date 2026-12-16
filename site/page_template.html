@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="tuebc">
+<meta name="robots" content="noindex,nofollow">
+<title>Gia phả họ Bùi Phú</title>
+<style>
+@font-face{font-family:"Lora";src:url(data:font/woff2;base64,__LORA__) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"HanTu";src:url(data:font/woff2;base64,__CJK__) format("woff2");font-weight:700}
+:root{
+  --bg:#fbfaf7;--card:#fff;--ink:#1f1d1a;--ink2:#57534e;--ink3:#8a847b;--line:#e8e4dc;--line2:#d6d0c4;
+  --to:#a3271f;--to2:#7d1c16;--trunk:#57534e;
+  --c1:#c2410c;--c2:#0f766e;--c3:#6d28d9;--c4:#be185d;--c5:#a16207;
+  --serif:"Lora",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --sh:0 1px 2px rgba(31,29,26,.06),0 2px 8px rgba(31,29,26,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.45 var(--sans);color:var(--ink);background:var(--bg);padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+body.has-sel{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px}
+.hide{display:none!important}
+.muted{color:var(--ink3)}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:52px}
+.seal{width:30px;height:30px;border-radius:6px;background:var(--to);color:#fbe9c8;font:700 13px/30px "HanTu",serif;text-align:center;letter-spacing:-1px;flex:none}
+.top h1{flex:1;margin:0;font:600 17px/1.15 var(--serif)}
+.top h1 small{display:block;font:12px var(--sans);color:var(--ink3)}
+.ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}
+.ib:active{background:var(--line)}
+
+/* ===== Phả đồ: lần theo nhánh ===== */
+.hint{font-size:14px;color:var(--ink3);text-align:center;margin:10px 0 0}
+.tree{position:relative;padding:8px 0 24px}
+.tree svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.row{position:relative;display:grid;grid-template-columns:30px 1fr;align-items:center;padding:16px 0 0}
+.rail{font-size:11px;line-height:1.1;color:var(--ink3);text-align:center}
+.rail b{display:block;font:600 16px var(--serif);color:var(--ink2)}
+.cards{display:flex;justify-content:center;gap:5px;min-width:0}
+.pc{position:relative;flex:0 1 64px;min-width:46px;height:70px;border-radius:10px;background:var(--card);box-shadow:var(--sh);border:1.5px solid transparent;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 3px 5px;text-align:center;overflow:hidden}
+.pc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.pc .nm{font:600 13.5px/1.15 var(--serif);word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .n{font-size:10.5px;color:var(--ink3);margin-top:3px}
+.pc .fm{position:absolute;right:4px;top:7px;width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--c)}
+.pc.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.pc.sel .nm{color:color-mix(in srgb,var(--c) 70%,#000)}
+.pc.loose{border:1.5px dashed var(--line2)}
+.pc.loose.sel{border-style:dashed;border-color:var(--c)}
+.pc:active{transform:scale(.97)}
+.cards.n6{gap:4px}.cards.n6 .pc{padding:6px 1px 5px;min-width:42px}.cards.n6 .pc .nm{font-size:12.5px}.cards.n6 .pc .n{font-size:10px}
+.pc .nm{overflow-wrap:normal;word-break:normal}
+/* v0.5: chữ to, hàng đông cuộn ngang, người đã mất viền kép */
+.cards{overflow-x:auto;justify-content:safe center;scrollbar-width:none;padding:2px 4px 4px;scroll-padding:0 20px}
+.cards::-webkit-scrollbar{display:none}
+.pc{flex:0 0 auto;width:auto;min-width:64px;max-width:96px;height:80px;padding:7px 6px 6px}
+.pc .nm{font-size:16px}
+.pc .n{font-size:11.5px}
+.cards.n6 .pc{min-width:60px;padding:7px 4px 6px}.cards.n6 .pc .nm{font-size:15.5px}.cards.n6 .pc .n{font-size:11px}
+.pc.dead{background:#f4f1ea;border:3px double #b8b0a2}
+.pc.dead.sel{border:3px double var(--c);background:color-mix(in srgb,var(--c) 10%,#f4f1ea)}
+.rowwrap{position:relative}
+.morehint{text-align:right;font-size:12px;color:var(--ink3);margin:2px 6px 0}
+.loosenote{text-align:center;font-size:13px;color:#8a6a1f;font-style:italic;margin:6px 0 0}
+.find{display:flex;align-items:center;gap:10px;width:100%;height:54px;margin:12px 0 2px;padding:0 18px;border-radius:99px;background:#fff;border:1.5px solid var(--line2);box-shadow:var(--sh);font-size:17px;color:var(--ink2);text-align:left}
+.find svg{flex:none}
+.fix{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.fix .btn{height:44px;font-size:15px}
+a.btn{text-decoration:none;color:inherit}
+.btn.zalo{background:#0068ff;color:#fff}
+.contactnote{font-size:13.5px;color:var(--ink3);margin:10px 0 0}
+.chain{display:flex;justify-content:center}
+.pill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:99px;background:var(--card);box-shadow:var(--sh);font-size:14px}
+.pill b{font:600 14px var(--serif)}
+.pill i{font-style:normal;font-size:12px;color:var(--ink3)}
+.root{display:flex;justify-content:center}
+.tablet{position:relative;width:200px;padding:14px 12px 12px;border-radius:100px 100px 12px 12px;background:var(--to);color:#fbe9c8;text-align:center;box-shadow:0 6px 18px rgba(125,28,22,.25)}
+.tablet .h{font:700 20px/1 "HanTu",serif;color:#f1cf86}
+.tablet .l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f1cf86;margin-top:6px}
+.tablet .nm{font:600 19px/1.2 var(--serif);color:#fff;margin-top:4px}
+.tablet .s{font-size:12px;color:#f5d9a8;margin-top:2px}
+.tablet.sel{outline:3px solid #f1cf86;outline-offset:2px}
+.leafnote{text-align:center;font-size:13px;color:var(--ink3);margin:18px 0 0}
+
+/* thanh "đang chọn" */
+.selbar{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:25;padding:0 10px 8px}
+.selbar .in{max-width:740px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;box-shadow:0 4px 20px rgba(31,29,26,.14);padding:9px 10px 9px 14px;border-left:5px solid var(--c)}
+.selbar .t{flex:1;min-width:0}
+.selbar .t b{font:600 17px/1.2 var(--serif);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selbar .t span{font-size:12.5px;color:var(--ink2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 14px;border-radius:99px;background:#f1eee8;font-size:14px;font-weight:500;white-space:nowrap}
+.btn.pri{background:var(--ink);color:#fff}
+
+/* ===== Toàn cảnh ===== */
+.fanbar{display:flex;align-items:center;gap:6px;margin:12px 0 6px}
+.fanbar .sp{flex:1;font-size:13px;color:var(--ink3)}
+.fanbox{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:14px;background:var(--card);box-shadow:var(--sh);touch-action:pan-x pan-y}
+.fanbox svg{display:block;margin:0 auto}
+.fanbox path.s{cursor:pointer;stroke:#fff;stroke-width:.8}
+.fanbox path.s.on{stroke:var(--ink);stroke-width:2}
+.fanbox text{pointer-events:none;font-family:var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 2px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.fansel{margin:10px 0 0;background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:12px 14px;display:flex;gap:10px;align-items:center;border-left:5px solid var(--c)}
+.fansel .t{flex:1;min-width:0}
+.fansel b{font:600 17px var(--serif);display:block}
+.fansel span{font-size:13px;color:var(--ink2)}
+
+/* ===== Theo đời ===== */
+.gidx{position:sticky;top:52px;z-index:10;background:rgba(251,250,247,.96);display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.gidx::-webkit-scrollbar{display:none}
+.gidx button{flex:none;min-width:38px;height:34px;border-radius:99px;background:var(--card);box-shadow:var(--sh);font:600 14px var(--serif);color:var(--ink2)}
+.gsec{scroll-margin-top:104px;margin:14px 0 0}
+.gsec h3{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;font:600 20px var(--serif)}
+.gsec h3 span{font:13px var(--sans);color:var(--ink3)}
+.fam{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:10px 12px;margin:0 0 8px;border-left:4px solid var(--c)}
+.fam .who{font-size:12.5px;color:var(--ink3);margin:0 0 6px}
+.fam .who b{color:var(--ink2);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 9%,#fff);color:color-mix(in srgb,var(--c) 75%,#000);font-size:15px}
+.chip em{font-style:normal;font-size:11.5px;opacity:.7}
+.chip.f::before{content:"";width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
+
+/* ===== Tư liệu ===== */
+.h2{font:600 20px var(--serif);margin:22px 0 10px}
+.note{background:#fff7e6;border:1px solid #f3e1b8;border-radius:12px;padding:12px 14px;font-size:14px;color:#6b4e16;margin:14px 0 0}
+.doc{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:12px 14px;margin:0 0 8px}
+.doc b{font:600 15px/1.35 var(--serif);display:block}
+.doc p{margin:5px 0 0;font-size:13.5px;color:var(--ink2)}
+.iss{border-left:3px solid var(--c5);padding:8px 0 8px 12px;margin:0 0 12px}
+.iss .h{font-size:12.5px;color:var(--ink3)}
+.iss .h b{color:var(--to);font:600 14px var(--serif);margin-right:6px}
+.iss p{margin:3px 0;font-size:14.5px}
+.iss .de{font-size:13.5px;color:var(--ink2)}
+
+/* ===== Tìm ===== */
+.search{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+.search .bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.search input{flex:1;height:44px;border:1px solid var(--line2);border-radius:99px;background:#fff;padding:0 16px;font:16px var(--sans);color:var(--ink);outline:none}
+.search input:focus{border-color:var(--ink2)}
+.results{flex:1;overflow:auto;padding:4px 14px 40px}
+.res{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 2px;border-bottom:1px solid var(--line)}
+.res i{flex:none;width:8px;height:36px;border-radius:4px;background:var(--c)}
+.res b{font:600 17px var(--serif)}
+.res div div{font-size:12.5px;color:var(--ink3)}
+
+/* ===== Hồ sơ ===== */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(20,18,15,.35);opacity:0;transition:opacity .2s}
+.scrim.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:88vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .25s ease;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.sheet.on{transform:none}
+.sheet .grab{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:6px 8px 0 16px;z-index:1}
+.sheet .grab i{width:38px;height:4px;border-radius:4px;background:var(--line2)}
+.sheet .in{max-width:740px;margin:0 auto;padding:0 16px}
+.sheet h2{font:600 24px/1.2 var(--serif);margin:2px 0 4px;border-left:5px solid var(--c);padding-left:10px}
+.lin{font-size:13px;color:var(--ink3);line-height:1.7}
+.lin button{color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.kv{margin:12px 0 0;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.kv dt{color:var(--ink3)}
+.kv dd{margin:0;word-break:break-word}
+
+/* ===== nav ===== */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav .wrap{display:flex;height:60px;padding:0}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--ink3)}
+.nav button.on{color:var(--to)}
+footer{text-align:center;font-size:12px;color:var(--ink3);padding:30px 0 6px}
+@media (min-width:640px){.pc{flex-basis:84px;height:76px}.pc .nm{font-size:15px}.row{grid-template-columns:44px 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="seal" aria-hidden="true">裴族</div>
+  <h1>Gia phả họ Bùi Phú<small>An Tiến · Chí Hòa · Hưng Hà · Thái Bình</small></h1>
+  <button class="ib" id="btnSearch" aria-label="Tìm người"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+</div></header>
+
+<main class="wrap" id="view"></main>
+
+<div class="selbar hide" id="selbar"><div class="in" id="selin"></div></div>
+
+<nav class="nav" aria-label="Điều hướng"><div class="wrap">
+  <button data-go="pha-do"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 6.5V12M5 17v-5h14v5M12 12v5"/></svg>Phả đồ</button>
+  <button data-go="toan-canh"><svg class="i" viewBox="0 0 24 24"><path d="M3 9a9 9 0 0 0 18 0z"/><path d="M12 9v9M12 9l-6.4 6.4M12 9l6.4 6.4"/></svg>Toàn cảnh</button>
+  <button data-go="theo-doi"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Theo đời</button>
+  <button data-go="tu-lieu"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Tư liệu</button>
+</div></nav>
+
+<div class="search hide" id="search" role="dialog" aria-label="Tìm người">
+  <div class="bar"><button class="ib" id="closeSearch" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <input id="q" type="search" placeholder="Gõ tên, không dấu cũng được" autocomplete="off"></div>
+  <div class="results" id="results"></div>
+</div>
+<div class="scrim hide" id="scrim"></div>
+<section class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-label="Hồ sơ">
+  <div class="grab"><span style="width:42px"></span><i></i><button class="ib" id="closeSheet" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="in" id="sheetBody"></div>
+</section>
+
+<script>
+/*__DATA__*/
+(function(){
+"use strict";
+const P=DATA.p,M=DATA.m,I=DATA.i,S=DATA.s;
+const byId={};P.forEach((p,k)=>{p.k=k;byId[p.id]=p;});
+const ROOT="BP-0001";
+const CHI=["Chi Một","Chi Hai","Chi Ba","Chi Bốn","Chi Năm"];
+const CC={"Chi Một":"var(--c1)","Chi Hai":"var(--c2)","Chi Ba":"var(--c3)","Chi Bốn":"var(--c4)","Chi Năm":"var(--c5)"};
+const CHEX={"Chi Một":"#c2410c","Chi Hai":"#0f766e","Chi Ba":"#6d28d9","Chi Bốn":"#be185d","Chi Năm":"#a16207"};
+const CFG={form:"__FORM_URL__",entry:"__FORM_ENTRY__",zalo:"__ZALO__",built:"__BUILD_TIME__",ver:"v0.5"};
+const SRC={S01:"Phả đồ in 05/2017",S02:"Bản dịch Chúc thư 1995",S03:"Văn khế 1859"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+
+/* ---- quan hệ ---- */
+const parentOf=p=>p.cha||p.me||"";
+const spouse={},inLaw=new Set();
+M.forEach(m=>{(spouse[m.ChongID]=spouse[m.ChongID]||[]).push({id:m.VoID,r:m.ThuTu||"Vợ"});(spouse[m.VoID]=spouse[m.VoID]||[]).push({id:m.ChongID,r:"Chồng"});
+  const w=byId[m.VoID];if(w&&!parentOf(w))inLaw.add(w.id);});
+const kids={};
+P.forEach(p=>{const pa=parentOf(p);if(pa&&byId[pa])(kids[pa]=kids[pa]||[]).push(p.id);});
+const ord=(a,b)=>((+byId[a].tt||99)-(+byId[b].tt||99))||byId[a].k-byId[b].k;
+Object.values(kids).forEach(a=>a.sort(ord));
+/* nhánh treo: chi chưa rõ nối (Chi Năm) gắn tạm dưới cụ phân chi, vẽ nét đứt */
+const looseHeads=P.filter(p=>!parentOf(p)&&p.chi&&p.id!==ROOT).map(p=>p.id);
+function trunkEnd(){let cur=ROOT;for(;;){const ks=(kids[cur]||[]).filter(k=>(kids[k]||[]).length);if(ks.length!==1)return cur;cur=ks[0];if((kids[cur]||[]).filter(k=>(kids[k]||[]).length).length>1)return cur;}}
+const HUB=trunkEnd();
+const tKids=id=>(kids[id]||[]).concat(id===HUB?looseHeads:[]);
+const tParent=p=>parentOf(p)||(looseHeads.includes(p.id)?HUB:"");
+const memo={};const desc=id=>id in memo?memo[id]:(memo[id]=(kids[id]||[]).reduce((n,c)=>n+1+desc(c),0));
+const lineage=id=>{const a=[];let p=byId[id];const seen=new Set();while(p&&!seen.has(p.id)){seen.add(p.id);a.unshift(p.id);p=byId[tParent(p)];}return a;};
+const inTree=p=>p&&(p.id===ROOT||lineage(p.id)[0]===ROOT);
+const issuesOf={};I.forEach(x=>x.ThanhVien.split(/\s*,\s*/).forEach(id=>(issuesOf[id]=issuesOf[id]||[]).push(x)));
+
+/* ---- tên ---- */
+const fem=p=>p.g==="Nữ";
+const plain=p=>p.n.replace(/\s*\([^)]*\)/g,"").replace(/\s*–.*$/,"").trim();
+const title=p=>{const m=p.n.match(/\(([^)]*)\)/);return m?m[1]:"";};
+function shortName(p){const t=title(p);if(/tổ/i.test(t))return t.replace(/\s*khảo$/,"");
+  const w=plain(p).split(/\s+/);if(w.length<3)return w[w.length-1];return(["Phú","Thị","Đức","Văn","Quý"].includes(w[1])?w.slice(2):w.slice(1)).join(" ");}
+const dnum=p=>{const m=String(p.doi||"").match(/\d+/);return m?+m[0]:null;};
+const dshort=p=>{const s=String(p.doi||"");if(!s)return"?";return /[?\/]/.test(s)?dnum(p)+"?":String(dnum(p));};
+const color=p=>p&&p.chi?CC[p.chi]:"var(--trunk)";
+const hex=p=>p&&p.chi?CHEX[p.chi]:"#57534e";
+const alias=p=>[p.huy&&"húy "+p.huy,p.tu&&"tự "+p.tu,p.hieu&&"hiệu "+p.hieu].filter(Boolean).join(" · ");
+const spouseLine=p=>(spouse[p.id]||[]).map(s=>byId[s.id]?s.r+": "+plain(byId[s.id]):"").filter(Boolean).join(" · ");
+
+/* ===== Phả đồ: lần theo nhánh ===== */
+let path=lineage(HUB);
+function cardHTML(id,sel){const p=byId[id],n=desc(id);
+  return `<button class="pc ${sel?"sel":""} ${looseHeads.includes(id)?"loose":""} ${p.st==="Đã mất"?"dead":""}" style="--c:${color(p)}" data-pick="${id}" aria-label="${esc(plain(p))}">
+    ${fem(p)?'<i class="fm"></i>':""}<span class="nm">${esc(shortName(p))}</span><span class="n">${n?n+" con cháu":"&nbsp;"}</span></button>`;}
+let trunkOpen=false;
+function viewTree(){
+  const end=path[path.length-1];
+  const rows=[{par:"",items:[ROOT],root:true}];
+  for(let i=1;i<path.length;i++){const sib=tKids(path[i-1]);rows.push({par:path[i-1],items:sib,chain:sib.length===1&&i<path.length-1});}
+  const ks=tKids(end);if(ks.length)rows.push({par:end,items:ks,open:true});
+  let k=1;while(k<rows.length&&rows[k].chain)k++;
+  let list=rows;
+  if(!trunkOpen&&k-1>=3&&path.length>8){const ch=rows.slice(1,k).map(r=>r.items[0]);list=[rows[0],{par:ROOT,items:[ch[ch.length-1]],combo:ch}].concat(rows.slice(k));}
+  let h=`<button class="find" data-find="1"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Tìm tên mình hoặc người thân</button>
+  <p class="hint">Chạm một người để xem con cháu bên dưới · bấm <b>Hồ sơ</b> ở thanh dưới để xem chi tiết</p><div class="tree" id="tree"><svg class="links" id="links"></svg>`;
+  list.forEach(r=>{
+    if(r.root){const p=byId[ROOT];h+=`<div class="row"><div class="rail"></div><div class="root"><button class="tablet ${end===ROOT?"sel":""}" data-pick="${ROOT}" data-el="${ROOT}">
+      <div class="h">始祖</div><div class="l">Thủy Tổ · Đời 1</div><div class="nm">${esc(plain(p))}</div><div class="s">${esc(alias(p))}</div></button></div><div></div></div>`;return;}
+    if(r.combo){const a=byId[r.combo[0]],b=byId[r.combo[r.combo.length-1]];
+      h+=`<div class="row" data-par="${r.par}"><div class="rail"><b>${dshort(a)}–${dshort(b)}</b></div><div class="chain"><button class="pill" id="openTrunk" data-el="${b.id}"><b>${r.combo.length} đời tổ</b><i>${esc(shortName(a))} … ${esc(shortName(b))} · chạm để mở</i></button></div></div>`;return;}
+    const f=byId[r.items[0]];
+    if(r.chain){h+=`<div class="row" data-par="${r.par}"><div class="rail"><b>${dshort(f)}</b></div><div class="chain"><button class="pill" data-pick="${f.id}" data-el="${f.id}"><b>${esc(shortName(f))}</b><i>${esc(plain(f))}</i></button></div></div>`;return;}
+    h+=`<div class="row" data-par="${r.par}"><div class="rail">Đời<b>${dshort(f)}</b></div><div class="cards ${r.items.length>=6?"n6":""}">${r.items.map(id=>cardHTML(id,path.includes(id)&&id!==ROOT).replace('class="pc','data-el="'+id+'" class="pc')).join("")}</div></div>`;
+    if(r.items.some(id=>looseHeads.includes(id)))h+=`<p class="loosenote">Nét đứt: Chi Năm thất lạc thế thứ, đang khảo cứu</p>`;
+  });
+  if(!ks.length)h+=`<p class="leafnote">${esc(shortName(byId[end]))} chưa có con cháu ghi trong tư liệu.</p>`;
+  return h+`</div>`+footer();
+}
+function drawLinks(){
+  const tree=$("#tree"),svg=$("#links");if(!tree||!svg)return;
+  const T=tree.getBoundingClientRect();
+  svg.setAttribute("width",T.width);svg.setAttribute("height",tree.scrollHeight);
+  const box=el=>{const r=el.getBoundingClientRect();return{cx:r.left-T.left+r.width/2,top:r.top-T.top,bot:r.bottom-T.top};};
+  const grey="#cfc8bb";let out="";
+  tree.querySelectorAll(".row[data-par]").forEach(row=>{
+    const pel=tree.querySelector(`[data-el="${row.dataset.par}"]`);if(!pel)return;
+    const els=[...row.querySelectorAll("[data-el]")];if(!els.length)return;
+    const a=box(pel),ks=els.map(box),top=Math.min(...ks.map(k=>k.top)),mid=top-8;
+    const xs=ks.map(k=>k.cx).concat(a.cx);
+    const onIdx=els.findIndex(el=>path.includes(el.dataset.el)||el.id==="openTrunk");
+    const onCol=onIdx>=0?hex(byId[els[onIdx].dataset.el]):grey;
+    out+=`<path d="M${a.cx} ${a.bot}V${mid}" stroke="${onIdx>=0?onCol:grey}" stroke-width="2.4" fill="none"/>`;
+    if(ks.length>1)out+=`<path d="M${Math.min(...xs)} ${mid}H${Math.max(...xs)}" stroke="${grey}" stroke-width="1.6" fill="none"/>`;
+    els.forEach((el,j)=>{const k=ks[j],id=el.dataset.el,on=j===onIdx,ld=looseHeads.includes(id);
+      out+=`<path d="M${k.cx} ${mid}V${k.top}" stroke="${on?hex(byId[id]):grey}" stroke-width="${on?2.4:1.6}" ${ld?'stroke-dasharray="4 3"':""} fill="none"/>`;
+      if(on&&ks.length>1)out+=`<path d="M${a.cx} ${mid}H${k.cx}" stroke="${hex(byId[id])}" stroke-width="2.4" fill="none"/>`;});
+  });
+  svg.innerHTML=out;
+  tree.querySelectorAll(".cards").forEach(c=>{c.onscroll=()=>{cancelAnimationFrame(c._r);c._r=requestAnimationFrame(drawLinks);};});
+}
+function centerSel(){document.querySelectorAll("#tree .cards").forEach(c=>{if(c.scrollWidth<=c.clientWidth+2)return;const s=c.querySelector(".pc.sel");
+  if(s)c.scrollLeft=s.offsetLeft-(c.clientWidth-s.offsetWidth)/2;});drawLinks();}
+function updateSelbar(){
+  const bar=$("#selbar");const end=path[path.length-1];const p=byId[end];
+  if(route.cur!=="pha-do"||!p){bar.classList.add("hide");document.body.classList.remove("has-sel");return;}
+  const k=(kids[end]||[]).length;
+  $("#selin").style.setProperty("--c",color(p));
+  $("#selin").innerHTML=`<div class="t"><b>${esc(plain(p))}${title(p)?" · "+esc(title(p)):""}</b><span>Đời ${esc(dshort(p))}${p.chi?" · "+esc(p.chi):""}${k?" · "+k+" người con":""}${spouseLine(p)?" · "+esc(spouseLine(p)):""}</span></div><button class="btn pri" data-sheet="${end}">Hồ sơ</button>`;
+  bar.classList.remove("hide");document.body.classList.add("has-sel");
+}
+function pick(id){
+  const i=path.indexOf(id);
+  if(i===path.length-1){return;}
+  path=lineage(id);
+  history.replaceState(null,"","#"+id);
+  render("pha-do",true);
+}
+
+/* ===== Toàn cảnh (quạt rủ xuống) ===== */
+let fanZoom=1,fanSel="";
+function viewFan(){
+  const leaves={};const lv=id=>leaves[id]||(leaves[id]=tKids(id).length?tKids(id).reduce((n,c)=>n+lv(c),0):1);lv(ROOT);
+  const th=d=>d<=5?11:30, R=[0,40];for(let d=1;d<=16;d++)R[d+1]=R[d]+th(d);
+  let maxD=0;const segs=[];
+  (function walk(id,d,a0,a1){maxD=Math.max(maxD,d);segs.push({id,d,a0,a1});let t=a0;const ks=tKids(id);const tot=lv(id);
+    ks.forEach(k=>{const span=(a1-a0)*lv(k)/tot;walk(k,d+1,t,t+span);t+=span;});})(ROOT,0,0,1);
+  const RM=R[maxD+1],W=RM*2+16,H=RM+16;
+  const ang=t=>Math.PI-t*Math.PI;
+  const pt=(r,a)=>[(r*Math.cos(a)).toFixed(2),(r*Math.sin(a)).toFixed(2)];
+  const arc=(r0,r1,t0,t1)=>{const a0=ang(t0),a1=ang(t1),lg=Math.abs(a0-a1)>Math.PI?1:0;const p0=pt(r1,a0),p1=pt(r1,a1),p2=pt(r0,a1),p3=pt(r0,a0);
+    return r0===0?`M0 0L${p0}A${r1} ${r1} 0 ${lg} 0 ${p1}Z`:`M${p0}A${r1} ${r1} 0 ${lg} 0 ${p1}L${p2}A${r0} ${r0} 0 ${lg} 1 ${p3}Z`;};
+  let g="";
+  segs.forEach(s=>{const p=byId[s.id];const r0=R[s.d],r1=R[s.d+1];
+    const fill=s.id===ROOT?"#a3271f":p.chi?CHEX[p.chi]:"#78716c";
+    const op=s.d<=5?1:Math.max(.55,1-(s.d-6)*.06);
+    g+=`<path class="s ${fanSel===s.id?"on":""}" data-fan="${s.id}" d="${arc(r0,r1,s.a0,s.a1)}" fill="${fill}" fill-opacity="${op}" ${looseHeads.includes(s.id)?'stroke-dasharray="3 2"':""}/>`;
+    const rm=(r0+r1)/2,am=ang((s.a0+s.a1)/2),len=rm*Math.PI*(s.a1-s.a0);
+    if(s.id===ROOT){g+=`<text x="0" y="22" text-anchor="middle" font-size="10" fill="#fff" font-weight="600">Thủy Tổ</text>`;}
+    else if(s.d<=5){ if(len>60) g+=`<text x="${(rm*Math.cos(am)).toFixed(1)}" y="${(rm*Math.sin(am)+3).toFixed(1)}" text-anchor="middle" font-size="7.5" fill="#fff">${esc(shortName(p))}</text>`;}
+    else if(len>=5){let nm=shortName(p);if(nm.length>7)nm=nm.slice(0,6)+"…";
+      let deg=am*180/Math.PI;if(deg>90)deg-=180;const x=rm*Math.cos(am),y=rm*Math.sin(am);
+      g+=`<text transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)})" text-anchor="middle" dy="3" font-size="${Math.min(8.5,len*.72).toFixed(1)}" fill="#fff">${esc(nm)}</text>`;}
+  });
+  let rings="";for(let d=1;d<=maxD;d++){if(d===6||d%2===0&&d>6){const p=segs.find(s=>s.d===d);rings+=`<text x="${-(R[d]+ (d<=5?5:15))}" y="-3" text-anchor="middle" font-size="7.5" fill="#8a847b">${p?"Đ"+dshort(byId[p.id]):""}</text>`;}}
+  const svg=`<svg id="fan" viewBox="${-W/2} -10 ${W} ${H}" width="${Math.round(100*fanZoom)}%" style="min-width:${Math.round(320*fanZoom)}px" role="img" aria-label="Toàn cảnh phả đồ hình quạt">${g}${rings}</svg>`;
+  const counts=CHI.map(c=>`<span><i style="background:${CHEX[c]}"></i>${c} · ${P.filter(p=>p.chi===c).length}</span>`).join("");
+  const s=fanSel&&byId[fanSel];
+  return `<div class="fanbar"><span class="sp">Cả họ trên một hình: Thủy Tổ ở đỉnh, mỗi vòng xuống là một đời</span>
+    <button class="ib" id="zoomOut" aria-label="Thu nhỏ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+    <button class="ib" id="zoomIn" aria-label="Phóng to"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div>
+    <div class="fanbox" id="fanbox">${svg}</div>
+    <div class="legend"><span><i style="background:#78716c"></i>Đời 1–7</span>${counts}</div>
+    ${s?`<div class="fansel" style="--c:${color(s)}"><div class="t"><b>${esc(plain(s))}</b><span>Đời ${esc(dshort(s))}${s.chi?" · "+esc(s.chi):""} · ${desc(s.id)} con cháu</span></div><button class="btn pri" data-goto="${s.id}">Xem nhánh</button></div>`
+      :`<p class="hint">Chạm vào một ô để xem đó là ai · dùng nút + để phóng to đọc tên</p>`}`+footer();
+}
+
+/* ===== Theo đời ===== */
+function viewGen(){
+  const g={};P.filter(p=>inTree(p)).forEach(p=>{const n=dnum(p)||0;(g[n]=g[n]||[]).push(p);});
+  const ns=Object.keys(g).map(Number).sort((a,b)=>a-b);
+  let h=`<nav class="gidx" aria-label="Chọn đời">${ns.map(n=>`<button data-jump="${n}">${n}</button>`).join("")}</nav>`;
+  ns.forEach(n=>{
+    const fams={};const order=[];g[n].forEach(p=>{const pa=tParent(p)||"_";if(!fams[pa]){fams[pa]=[];order.push(pa);}fams[pa].push(p);});
+    h+=`<section class="gsec" id="doi-${n}"><h3>Đời ${n}<span>${g[n].length} người</span></h3>`;
+    order.forEach(pa=>{const par=byId[pa];const f=fams[pa];const c=color(f[0]);
+      h+=`<div class="fam" style="--c:${c}"><div class="who">${par?`${fem(par)?"Con bà":"Con ông"} <b>${esc(plain(par))}</b>`:"Thủy Tổ"}${f[0].chi?" · "+esc(f[0].chi):""}</div><div class="chips">${f.map(p=>`<button class="chip ${fem(p)?"f":""}" style="--c:${color(p)}" data-goto="${p.id}">${esc(shortName(p))}${desc(p.id)?` <em>+${desc(p.id)}</em>`:""}</button>`).join("")}</div></div>`;});
+    h+=`</section>`;});
+  const lost=P.filter(p=>!inTree(p)&&!inLaw.has(p.id));
+  if(lost.length)h+=`<section class="gsec"><h3>Chưa rõ vị trí<span>${lost.length} người</span></h3><div class="fam" style="--c:#a8a29e"><div class="who">Sách ghi nhưng chưa xác định cha mẹ — chờ dòng họ xác minh</div><div class="chips">${lost.map(p=>`<button class="chip f" style="--c:#78716c" data-sheet="${p.id}">${esc(plain(p))}${title(p)?` <em>${esc(title(p))}</em>`:""}</button>`).join("")}</div></div></section>`;
+  return h+footer();
+}
+
+/* ===== Tư liệu ===== */
+function viewDocs(){
+  let h=`<div class="note"><b>Bản nháp.</b> Số hóa từ phả đồ in 2017 và bản dịch chúc thư 1995. Một số chỗ còn mâu thuẫn giữa các tài liệu, đang chờ trưởng các chi xác minh. Thấy sai sót, xin báo người giữ sổ.</div>
+  <div class="h2">Nguồn tư liệu</div>`+S.map(s=>`<div class="doc"><b>${esc(s.TieuDe)}</b><p>${esc(s.Loai)} · ${esc(s.Ngay)} · ${esc(s.NguoiLap)}</p><p>${esc(s.GhiChu)}</p></div>`).join("");
+  h+=`<div class="h2">Điểm cần xác minh · ${I.length}</div>`+I.map(x=>{const ids=x.ThanhVien.split(/\s*,\s*/).filter(i=>byId[i]);
+    return `<div class="iss"><div class="h"><b>${esc(x.Ma)}</b>mức ${esc(x.MucDo).toLowerCase()} · ${esc(x.TrangThai)}</div><p>${esc(x.MoTa)}</p><div class="de">Đề xuất: ${esc(x.DeXuat)}</div>
+    <div class="chips" style="margin-top:6px">${ids.slice(0,8).map(i=>`<button class="chip" style="--c:${color(byId[i])}" data-sheet="${i}">${esc(plain(byId[i]))}</button>`).join("")}${ids.length>8?`<span class="muted" style="font-size:13px;align-self:center">+${ids.length-8}</span>`:""}</div></div>`;}).join("");
+  return h+footer();
+}
+const footer=()=>`<footer>Bản ${CFG.ver} · dữ liệu cập nhật ${esc(CFG.built)} · biên soạn số: tuebc</footer>`;
+
+/* ===== Hồ sơ ===== */
+function openSheet(id){
+  const p=byId[id];if(!p)return;const L=inTree(p)?lineage(id):[id];
+  const rows=[["Họ tên",p.n],["Tên húy",p.huy],["Tên tự",p.tu],["Tên hiệu",p.hieu],["Giới tính",p.g],["Đời (theo sách)",p.doi],["Chi",p.chi],["Ngành",p.nganh],["Con thứ",p.tt],
+    ["Hôn phối",spouseLine(p)],["Năm sinh",p.sinh],["Năm mất",p.mat],["Ngày giỗ",p.gio&&p.gio+" âm lịch"],["Tình trạng",p.st],["Hành trạng",p.cd],["Tiểu sử",p.ts],
+    ["Nguồn",(p.src||"").split(";").map(s=>SRC[s]||s).join("; ")],["Trang tư liệu",p.trang],["Độ tin cậy",p.tin],["Duyệt",p.duyet],["Ghi chú",p.gc],["Mã",p.id]].filter(r=>r[1]);
+  let h=`<h2 style="--c:${color(p)}">${esc(p.n)}</h2>`;
+  if(L.length>1)h+=`<div class="lin">${L.map((a,ix)=>ix===L.length-1?`<b>${esc(shortName(byId[a]))}</b>`:`<button data-goto="${a}">${esc(a===ROOT?"Thủy Tổ":shortName(byId[a]))}</button>`).join(" › ")}</div>`;
+  h+=`<dl class="kv">${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>`;
+  (issuesOf[id]||[]).forEach(x=>h+=`<div class="iss" style="margin-top:14px"><div class="h"><b>${esc(x.Ma)}</b>cần xác minh</div><p>${esc(x.MoTa)}</p><div class="de">Đề xuất: ${esc(x.DeXuat)}</div></div>`);
+  const fx=[];
+  if(inTree(p)&&!(route.cur==="pha-do"&&path[path.length-1]===id))fx.push(`<button class="btn pri" data-goto="${id}">Xem trên phả đồ</button>`);
+  if(/^https:/.test(CFG.form)){const u=CFG.form+(CFG.entry?(CFG.form.includes("?")?"&":"?")+"usp=pp_url&"+CFG.entry+"="+encodeURIComponent(p.id+" · "+p.n):"");
+    fx.push(`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Báo sửa / bổ sung</a>`);}
+  if(/^\d{9,11}$/.test(CFG.zalo))fx.push(`<a class="btn zalo" href="https://zalo.me/${CFG.zalo}" target="_blank" rel="noopener">Nhắn Zalo người giữ sổ</a>`);
+  if(fx.length)h+=`<div class="fix">${fx.join("")}</div>`;
+  if(p.st!=="Đã mất")h+=`<p class="contactnote">Cần số liên lạc: xin hỏi trưởng ${p.chi?esc(p.chi.toLowerCase()):"chi"}.</p>`;
+  $("#sheetBody").innerHTML=h;
+  const sh=$("#sheet"),sc=$("#scrim");sh.classList.remove("hide");sc.classList.remove("hide");sh.scrollTop=0;
+  requestAnimationFrame(()=>{sh.classList.add("on");sc.classList.add("on");});
+}
+function closeSheet(){const sh=$("#sheet"),sc=$("#scrim");sh.classList.remove("on");sc.classList.remove("on");setTimeout(()=>{sh.classList.add("hide");sc.classList.add("hide");},220);}
+
+/* ===== Tìm ===== */
+const IDX=P.map(p=>({p,t:norm([p.n,p.huy,p.tu,p.hieu].join(" "))}));
+function doSearch(q){const nq=norm(q).trim(),box=$("#results");
+  if(!nq){box.innerHTML=`<p class="muted" style="font-size:14px;margin-top:14px">Ví dụ: gõ <b>hoa</b> sẽ ra Hòa, Hoà… · gõ <b>tu loan</b> để tìm theo tên hiệu.</p>`;return;}
+  const ts=nq.split(/\s+/),hit=IDX.filter(x=>ts.every(t=>x.t.includes(t))).slice(0,60);
+  box.innerHTML=hit.length?hit.map(({p})=>{const pa=byId[tParent(p)];return `<button class="res" style="--c:${color(p)}" data-${inTree(p)?"goto":"sheet"}="${p.id}"><i></i><div><b>${esc(plain(p))}</b>${title(p)?` <span class="muted">· ${esc(title(p))}</span>`:""}
+    <div>Đời ${esc(dshort(p))}${p.chi?" · "+esc(p.chi):""}${pa?" · "+(fem(pa)?"con bà ":"con ông ")+esc(plain(pa)):inLaw.has(p.id)?" · "+esc(spouseLine(p)):""}</div></div></button>`;}).join(""):`<p class="muted">Không thấy ai tên “${esc(q)}”.</p>`;}
+
+/* ===== Điều hướng ===== */
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  $("#search").classList.add("hide");if(!$("#sheet").classList.contains("hide"))closeSheet();
+  if(/^BP-\d+$/.test(h)&&inTree(byId[h])){path=lineage(h);render("pha-do");}
+  else if(["toan-canh","theo-doi","tu-lieu"].includes(h))render(h);
+  else render("pha-do");
+}
+route.cur="";
+function render(v,keepScroll){
+  route.cur=v;const y=window.scrollY;
+  $("#view").innerHTML=v==="pha-do"?viewTree():v==="toan-canh"?viewFan():v==="theo-doi"?viewGen():viewDocs();
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v));
+  updateSelbar();
+  if(v==="pha-do"){centerSel();
+    if(keepScroll){window.scrollTo(0,y);const rows=document.querySelectorAll("#tree .row");const last=rows[rows.length-1];
+      if(last){const r=last.getBoundingClientRect();const lim=window.innerHeight-150;if(r.bottom>lim)window.scrollBy({top:r.bottom-lim,behavior:"smooth"});}}
+    else window.scrollTo(0,0);}
+  else if(!keepScroll)window.scrollTo(0,0);
+}
+function goto(id){$("#search").classList.add("hide");if(!$("#sheet").classList.contains("hide"))closeSheet();path=lineage(id);
+  if(location.hash==="#"+id)render("pha-do");else location.hash=id;}
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-find]")){$("#btnSearch").click();return;}
+  const t=e.target.closest("#openTrunk,[data-pick],[data-sheet],[data-go],[data-goto],[data-fan],[data-jump],#zoomIn,#zoomOut");if(!t)return;
+  if(t.id==="openTrunk"){trunkOpen=true;render("pha-do",true);return;}
+  if(t.id==="zoomIn"||t.id==="zoomOut"){fanZoom=Math.max(1,Math.min(4,fanZoom*(t.id==="zoomIn"?1.6:1/1.6)));if(fanZoom<1.05)fanZoom=1;
+    const svg=$("#fan");svg.setAttribute("width",Math.round(100*fanZoom)+"%");svg.style.minWidth=Math.round(320*fanZoom)+"px";
+    const b=$("#fanbox");b.scrollLeft=(b.scrollWidth-b.clientWidth)/2;return;}
+  if(t.dataset.fan){fanSel=t.dataset.fan;const b=$("#fanbox"),sl=b.scrollLeft,st=b.scrollTop;render("toan-canh",true);const nb=$("#fanbox");nb.scrollLeft=sl;nb.scrollTop=st;return;}
+  if(t.dataset.jump){const s=document.getElementById("doi-"+t.dataset.jump);if(s)s.scrollIntoView({behavior:"smooth"});return;}
+  if(t.dataset.pick){pick(t.dataset.pick);return;}
+  if(t.dataset.sheet){openSheet(t.dataset.sheet);return;}
+  if(t.dataset.goto){goto(t.dataset.goto);return;}
+  if(t.dataset.go){if(location.hash==="#"+t.dataset.go)render(t.dataset.go);else location.hash=t.dataset.go==="pha-do"?(path[path.length-1]||""):t.dataset.go;}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#sheet").classList.contains("hide"))closeSheet();else $("#search").classList.add("hide");}});
+$("#scrim").addEventListener("click",closeSheet);$("#closeSheet").addEventListener("click",closeSheet);
+$("#btnSearch").addEventListener("click",()=>{$("#search").classList.remove("hide");const q=$("#q");q.value="";doSearch("");setTimeout(()=>q.focus(),30);});
+$("#closeSearch").addEventListener("click",()=>$("#search").classList.add("hide"));
+$("#q").addEventListener("input",e=>doSearch(e.target.value));
+window.addEventListener("hashchange",route);
+let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(route.cur==="pha-do")drawLinks();},120);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(route.cur==="pha-do")drawLinks();});
+route();
+})();
+</script>
+</body>
+</html>

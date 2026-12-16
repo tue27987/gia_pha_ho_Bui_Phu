@@ -1,0 +1,51 @@
+# Mỗi đêm 2 giờ sáng (giờ Việt Nam): kéo Sổ gốc từ Google Sheet -> kiểm tra -> dựng trang -> đăng lên GitHub Pages.
+# Nếu kiểm tra có lỗi: KHÔNG đăng, trang cũ giữ nguyên, GitHub gửi email báo lỗi cho chủ repo.
+# Muốn cập nhật ngay: tab Actions -> "Dựng trang gia phả" -> Run workflow.
+# Tác giả: tuebc
+name: Dựng trang gia phả
+on:
+  schedule:
+    - cron: "0 19 * * *"   # 19:00 UTC = 02:00 giờ Việt Nam
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      - name: Kéo Sổ gốc từ Google Sheet
+        run: python scripts/sheet_to_json.py "${{ secrets.SHEET_ID }}" data.json
+      - name: Kiểm tra dữ liệu (có lỗi thì dừng, không đăng)
+        run: python scripts/kiem_tra.py data.json
+      - name: Dựng trang
+        env:
+          FORM_URL: ${{ vars.FORM_URL }}
+          FORM_ENTRY: ${{ vars.FORM_ENTRY }}
+          ZALO: ${{ vars.ZALO }}
+        run: |
+          python scripts/build_page.py data.json site/page_template.html out/index.html
+          printf 'User-agent: *\nDisallow: /\n' > out/robots.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
